@@ -1,0 +1,18 @@
+import { Application } from "pixi.js";
+import { Game } from "./Game";
+
+(async () => {
+
+    const app = new Application();
+
+    await app.init({
+        background: "#1e1e1e",
+        resizeTo: window
+    });
+
+    document.getElementById("pixi-container")!.appendChild(app.canvas);
+
+    const game = new Game(app);
+    game.init();
+
+})();
