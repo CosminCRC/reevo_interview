@@ -8,6 +8,7 @@ export class ShapeManager {
 
     constructor(private container: Container) {}
 
+    // Spawns a new falling shape at the specified position
     spawn(x: number, y: number) {
 
         const type = Math.floor(Math.random() * 3);
@@ -23,15 +24,18 @@ export class ShapeManager {
         this.shapes.push(shape);
     }
 
+    // Updates all shapes' positions based on gravity and removes shapes that fall past the bottom limit
     update(deltaSeconds: number, bottomLimit: number) {
 
         for (let i = this.shapes.length - 1; i >= 0; i--) {
 
             const s = this.shapes[i];
 
+            // Apply gravity to vertical velocity
             s.velocityY += this.gravity * deltaSeconds;
             s.graphic.y += s.velocityY * deltaSeconds;
 
+            // Remove shape if it falls below the bottom limit
             if (s.graphic.y > bottomLimit) {
 
                 this.container.removeChild(s.graphic);
@@ -41,10 +45,12 @@ export class ShapeManager {
         }
     }
 
+    // Calculates the total area of all active shapes
     getTotalArea() {
         return this.shapes.reduce((sum, s) => sum + s.area, 0);
     }
 
+    // Removes a specific shape from the manager and cleans up resources
     removeShape(shape: FallingShape) {
         const index = this.shapes.indexOf(shape);
         if (index !== -1) {
