@@ -55,6 +55,8 @@ export class Game {
         this.app.stage.eventMode = "static";
         this.app.stage.hitArea = this.app.screen;
 
+        this.setupControls();
+
         this.app.ticker.add(this.update.bind(this));
     }
 

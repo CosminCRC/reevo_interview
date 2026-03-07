@@ -46,7 +46,6 @@ export class ShapeManager {
     }
 
     removeShape(shape: FallingShape) {
-
         const index = this.shapes.indexOf(shape);
         if (index !== -1) {
 
